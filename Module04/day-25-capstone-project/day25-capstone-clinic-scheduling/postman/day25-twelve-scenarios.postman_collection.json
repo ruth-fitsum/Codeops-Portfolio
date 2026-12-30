@@ -1,0 +1,92 @@
+{
+  "info": {
+    "name": "Day 25 Capstone Twelve-Scenario Suite",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Unauthenticated protected route -> 401",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/appointments"
+      }
+    },
+    {
+      "name": "2. Second patient reading patient 1 appointment -> 403",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/appointments/1"
+      }
+    },
+    {
+      "name": "3. Doctor booking rejected -> 403",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/v1/appointments"
+      }
+    },
+    {
+      "name": "4. Patient books slot 1 -> 201",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/v1/appointments"
+      }
+    },
+    {
+      "name": "5. Duplicate booking on slot 1 -> 409",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/v1/appointments"
+      }
+    },
+    {
+      "name": "6. Transition Booked -> CheckedIn -> 200",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/api/v1/appointments/1/status"
+      }
+    },
+    {
+      "name": "7. Transition CheckedIn -> Triaged -> 200",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/api/v1/appointments/1/status"
+      }
+    },
+    {
+      "name": "8. Transition Triaged -> Completed -> 200",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/api/v1/appointments/1/status"
+      }
+    },
+    {
+      "name": "9. Illegal transition -> 409",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/api/v1/appointments/1/status"
+      }
+    },
+    {
+      "name": "10. Missing appointment -> 404",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/appointments/99999"
+      }
+    },
+    {
+      "name": "11. Doctor creates note on completed appointment -> 201",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/v1/appointments/1/note"
+      }
+    },
+    {
+      "name": "12. Duplicate note rejected -> 409",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/v1/appointments/1/note"
+      }
+    }
+  ]
+}

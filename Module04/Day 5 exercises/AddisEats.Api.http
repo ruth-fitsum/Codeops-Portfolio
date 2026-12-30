@@ -1,0 +1,17 @@
+@AddisEats.Api_HostAddress = https://localhost:7001
+
+### 1. First page: first five restaurants
+GET {{AddisEats.Api_HostAddress}}/api/v1/restaurants?page=1&limit=5
+Accept: application/json
+
+### 2. Second page: should contain different restaurants
+GET {{AddisEats.Api_HostAddress}}/api/v1/restaurants?page=2&limit=5
+Accept: application/json
+
+### 3. Existing restaurant with an empty menu (Kazanchis Corner, ID 7)
+GET {{AddisEats.Api_HostAddress}}/api/v1/restaurants/7/menu
+Accept: application/json
+
+### 4. Restaurant ID that does not exist: expected 404
+GET {{AddisEats.Api_HostAddress}}/api/v1/restaurants/999/menu
+Accept: application/json

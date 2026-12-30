@@ -1,0 +1,14 @@
+[Bb]in/
+[Oo]bj/
+.vs/
+.idea/
+*.user
+*.suo
+[Tt]est[Rr]esult*/
+*.log
+.env
+.env.*
+!.env.example
+secrets.json
+.DS_Store
+Thumbs.db

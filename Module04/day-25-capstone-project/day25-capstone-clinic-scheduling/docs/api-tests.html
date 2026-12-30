@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Day 25 Capstone Verification Report (2026-12-14)</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 2rem; color: #111827; }
+    table { border-collapse: collapse; width: 100%; margin-top: 1rem; }
+    th, td { border: 1px solid #d1d5db; padding: 0.55rem; text-align: left; }
+    th { background: #f3f4f6; }
+    .ok { color: #047857; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>Day 25 Capstone Verification Report</h1>
+  <p>Date: <strong>2026-12-14</strong> | Consecutive Runs: <strong>Run 1 &amp; Run 2 Passed</strong> | Status: <span class="ok">PASS (exit 0)</span></p>
+  <table>
+    <thead><tr><th>#</th><th>Capstone Scenario Group</th><th>Result</th></tr></thead>
+    <tbody>
+      <tr><td>1–4</td><td>Unauthenticated 401, Cross-Patient 403, Role 403, Slot Booking 201</td><td class="ok">PASS</td></tr>
+      <tr><td>5–8</td><td>Duplicate Conflict 409, Status Transitions (Booked -&gt; CheckedIn -&gt; Triaged -&gt; Completed) 200</td><td class="ok">PASS</td></tr>
+      <tr><td>9–12</td><td>Illegal Transition 409, Not Found 404, Consultation Note 201, Duplicate Note 409</td><td class="ok">PASS</td></tr>
+    </tbody>
+  </table>
+</body>
+</html>

@@ -1,0 +1,20 @@
+Environment check for Day 53
+
+Command attempted:
+dotnet --info
+
+Result:
+The command could not be executed in the environment used to prepare this ZIP.
+Exact error returned:
+PermissionError: [Errno 13] Permission denied: 'dotnet'
+
+No .NET SDK information was available to capture here.
+
+Important:
+This is the result from the preparation environment, not a check of your own computer.
+On your computer, open a terminal in the repository folder and run:
+
+    dotnet --info
+
+If it succeeds, replace this file's contents with the complete command output.
+If it fails, replace this note with the exact command and error message shown on your computer.

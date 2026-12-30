@@ -1,0 +1,36 @@
+@baseUrl = http://localhost:5000
+
+### Register patient (no Role bound)
+POST {{baseUrl}}/api/v1/auth/register
+Content-Type: application/json
+
+{
+  "email": "mekdes.abebe@clinic.et",
+  "password": "PatientPass!123",
+  "displayName": "Mekdes Abebe"
+}
+
+### Login seeded Patient 1
+POST {{baseUrl}}/api/v1/auth/login
+Content-Type: application/json
+
+{
+  "email": "selam.bekele@clinic.et",
+  "password": "ClinicPass!1"
+}
+
+### Unauthenticated request -> 401
+GET {{baseUrl}}/api/v1/appointments/1
+
+### Second patient (id=2) reads first patient's (id=1) appointment -> 403
+GET {{baseUrl}}/api/v1/appointments/1
+Authorization: Bearer clinic-jwt.2.Patient
+
+### Second patient (id=2) transitions first patient's (id=1) appointment -> 403
+PATCH {{baseUrl}}/api/v1/appointments/1/status
+Authorization: Bearer clinic-jwt.2.Patient
+Content-Type: application/json
+
+{
+  "targetStatus": "Cancelled"
+}

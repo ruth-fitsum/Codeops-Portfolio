@@ -1,0 +1,834 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "Addis Eats API",
+    "description": "REST API for discovering restaurants, browsing menus, and placing and managing food orders in Addis Ababa.",
+    "version": "v1"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:5080",
+      "description": "Local development server"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Restaurants",
+      "description": "Restaurant discovery and menu browsing."
+    },
+    {
+      "name": "Orders",
+      "description": "Order creation, retrieval, and status management."
+    },
+    {
+      "name": "Administration",
+      "description": "API-key-protected administration."
+    }
+  ],
+  "paths": {
+    "/api/v1/restaurants": {
+      "get": {
+        "tags": [
+          "Restaurants"
+        ],
+        "summary": "Search restaurants by Addis Ababa area and pagination.",
+        "operationId": "search_restaurants_by_addis_ababa_area_and_pagination",
+        "responses": {
+          "200": {
+            "description": "Paginated restaurants.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RestaurantCollection"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Standard API error response.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Standard API error response.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "area",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "maxLength": 60,
+              "example": "Bole"
+            }
+          },
+          {
+            "name": "areas",
+            "in": "query",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "example": [
+                "Bole",
+                "Kazanchis"
+              ]
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 1,
+              "example": 1
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 5,
+              "example": 5
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/restaurants/{id}": {
+      "get": {
+        "tags": [
+          "Restaurants"
+        ],
+        "summary": "Get one restaurant by identifier.",
+        "operationId": "get_one_restaurant_by_identifier",
+        "responses": {
+          "200": {
+            "description": "Restaurant found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RestaurantDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Standard API error response.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Standard API error response.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Resource identifier.",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 1
+            },
+            "example": 1
+          }
+        ]
+      }
+    },
+    "/api/v1/restaurants/{id}/menus": {
+      "get": {
+        "tags": [
+          "Restaurants"
+        ],
+        "summary": "Get a paginated menu for a restaurant.",
+        "operationId": "get_a_paginated_menu_for_a_restaurant",
+        "responses": {
+          "200": {
+            "description": "Paginated menu items.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MenuCollection"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Standard API error response.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Standard API error response.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Standard API error response.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Resource identifier.",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 1
+            },
+            "example": 1
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 1,
+              "example": 1
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 20,
+              "example": 20
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/orders/{id}": {
+      "get": {
+        "tags": [
+          "Orders"
+        ],
+        "summary": "Get one order by identifier.",
+        "operationId": "get_one_order_by_identifier",
+        "responses": {
+          "200": {
+            "description": "Order found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrderDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Standard API error response.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Standard API error response.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Resource identifier.",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 1
+            },
+            "example": 1
+          }
+        ]
+      },
+      "patch": {
+        "tags": [
+          "Orders"
+        ],
+        "summary": "Update the status of an order.",
+        "operationId": "update_the_status_of_an_order",
+        "responses": {
+          "204": {
+            "description": "Order status updated."
+          },
+          "400": {
+            "description": "Standard API error response.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Standard API error response.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Standard API error response.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Standard API error response.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Resource identifier.",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 1
+            },
+            "example": 1
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateOrderStatusRequest"
+              },
+              "example": {
+                "status": "Preparing"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/orders": {
+      "post": {
+        "tags": [
+          "Orders"
+        ],
+        "summary": "Create an order using server-calculated menu prices and delivery fees.",
+        "operationId": "create_an_order_using_server_calculated_menu_prices_and_delivery_fees",
+        "responses": {
+          "201": {
+            "description": "Order created.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrderDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Standard API error response.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Standard API error response.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Standard API error response.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateOrderRequest"
+              },
+              "example": {
+                "customerName": "Example Customer",
+                "customerMobile": "0911000000",
+                "restaurantId": 1,
+                "deliveryArea": "Bole",
+                "items": [
+                  {
+                    "menuItemId": 11,
+                    "quantity": 2
+                  }
+                ],
+                "deliveryInstructions": "Please leave the order at reception."
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/dashboard": {
+      "get": {
+        "tags": [
+          "Administration"
+        ],
+        "summary": "Open the API-key-protected administrative dashboard.",
+        "operationId": "open_the_api_key_protected_administrative_dashboard",
+        "responses": {
+          "200": {
+            "description": "Dashboard reached.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminDashboardResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Standard API error response.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Standard API error response.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-Api-Key",
+            "in": "header",
+            "required": true,
+            "description": "Local development API key; never store production keys in this document.",
+            "schema": {
+              "type": "string",
+              "example": "replace-with-a-local-development-key"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ApiProblemDetails": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "example": "about:blank"
+          },
+          "title": {
+            "type": "string",
+            "example": "Order not found"
+          },
+          "status": {
+            "type": "integer",
+            "format": "int32",
+            "example": 404
+          },
+          "detail": {
+            "type": "string",
+            "example": "No order exists with the supplied identifier."
+          },
+          "instance": {
+            "type": "string",
+            "example": "/api/v1/orders/999"
+          },
+          "code": {
+            "type": "string",
+            "example": "ORDER_NOT_FOUND"
+          },
+          "traceId": {
+            "type": "string",
+            "example": "day10-mini-project-001"
+          },
+          "errors": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "example": {
+              "customerMobile": [
+                "Enter a valid Ethiopian mobile number."
+              ]
+            }
+          }
+        }
+      },
+      "OrderDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "example": 1
+          },
+          "customerName": {
+            "type": "string",
+            "example": "Example Customer"
+          },
+          "restaurantId": {
+            "type": "integer",
+            "example": 1
+          },
+          "deliveryArea": {
+            "type": "string",
+            "example": "Bole"
+          },
+          "totalEtb": {
+            "type": "number",
+            "format": "double",
+            "example": 545.0
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "Pending",
+              "Confirmed",
+              "Preparing",
+              "OutForDelivery",
+              "Delivered",
+              "Cancelled"
+            ],
+            "example": "Confirmed"
+          },
+          "deliveryInstructions": {
+            "type": "string",
+            "nullable": true,
+            "example": "Please leave the order at reception."
+          }
+        }
+      },
+      "CreateOrderRequest": {
+        "type": "object",
+        "required": [
+          "customerName",
+          "customerMobile",
+          "restaurantId",
+          "deliveryArea",
+          "items"
+        ],
+        "properties": {
+          "customerName": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 100,
+            "example": "Example Customer"
+          },
+          "customerMobile": {
+            "type": "string",
+            "example": "0911000000"
+          },
+          "restaurantId": {
+            "type": "integer",
+            "minimum": 1,
+            "example": 1
+          },
+          "deliveryArea": {
+            "type": "string",
+            "example": "Bole"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OrderLineRequest"
+            },
+            "example": [
+              {
+                "menuItemId": 11,
+                "quantity": 2
+              }
+            ]
+          },
+          "deliveryInstructions": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 250,
+            "example": "Please leave the order at reception."
+          }
+        },
+        "example": {
+          "customerName": "Example Customer",
+          "customerMobile": "0911000000",
+          "restaurantId": 1,
+          "deliveryArea": "Bole",
+          "items": [
+            {
+              "menuItemId": 11,
+              "quantity": 2
+            }
+          ],
+          "deliveryInstructions": "Please leave the order at reception."
+        }
+      },
+      "OrderLineRequest": {
+        "type": "object",
+        "required": [
+          "menuItemId",
+          "quantity"
+        ],
+        "properties": {
+          "menuItemId": {
+            "type": "integer",
+            "minimum": 1,
+            "example": 11
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "example": 2
+          }
+        }
+      },
+      "UpdateOrderStatusRequest": {
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "properties": {
+          "status": {
+            "type": "string",
+            "nullable": true,
+            "enum": [
+              "Pending",
+              "Confirmed",
+              "Preparing",
+              "OutForDelivery",
+              "Delivered",
+              "Cancelled"
+            ],
+            "example": "Preparing"
+          }
+        }
+      },
+      "RestaurantDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "example": 1
+          },
+          "name": {
+            "type": "string",
+            "example": "Bole Sunrise Kitchen"
+          },
+          "area": {
+            "type": "string",
+            "example": "Bole"
+          },
+          "deliveryFee": {
+            "type": "number",
+            "format": "double",
+            "example": 45.0
+          }
+        }
+      },
+      "MenuItemDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "example": 11
+          },
+          "name": {
+            "type": "string",
+            "example": "Shiro"
+          },
+          "category": {
+            "type": "string",
+            "example": "Main"
+          },
+          "price": {
+            "type": "number",
+            "format": "double",
+            "example": 250.0
+          }
+        }
+      },
+      "RestaurantCollection": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RestaurantDto"
+            },
+            "example": [
+              {
+                "id": 1,
+                "name": "Bole Sunrise Kitchen",
+                "area": "Bole",
+                "deliveryFee": 45.0
+              }
+            ]
+          },
+          "page": {
+            "type": "integer",
+            "example": 1
+          },
+          "limit": {
+            "type": "integer",
+            "example": 5
+          },
+          "totalCount": {
+            "type": "integer",
+            "example": 12
+          },
+          "totalPages": {
+            "type": "integer",
+            "example": 3
+          }
+        }
+      },
+      "MenuCollection": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MenuItemDto"
+            },
+            "example": [
+              {
+                "id": 11,
+                "name": "Shiro",
+                "category": "Main",
+                "price": 250.0
+              }
+            ]
+          },
+          "page": {
+            "type": "integer",
+            "example": 1
+          },
+          "limit": {
+            "type": "integer",
+            "example": 20
+          },
+          "totalCount": {
+            "type": "integer",
+            "example": 6
+          },
+          "totalPages": {
+            "type": "integer",
+            "example": 1
+          }
+        }
+      },
+      "AdminDashboardResponse": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string",
+            "example": "Admin dashboard reached."
+          }
+        }
+      }
+    }
+  }
+}

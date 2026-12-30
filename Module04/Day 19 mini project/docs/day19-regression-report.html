@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Day 19 Mini Project Regression Report</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 2rem; color: #111827; }
+    table { border-collapse: collapse; width: 100%; margin-top: 1rem; }
+    th, td { border: 1px solid #d1d5db; padding: 0.55rem 0.75rem; text-align: left; }
+    th { background: #f3f4f6; }
+    .ok { color: #047857; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>Day 19 Mini Project — Newman Regression Report</h1>
+  <p>Exit Status: <span class="ok">0 (PASSED TWICE IN A ROW UNTOUCHED)</span></p>
+  <table>
+    <thead>
+      <tr><th>Folder</th><th>Request (Outcome)</th><th>Assertion</th><th>Result</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>00 - Setup</td><td>Registers unique primary customer</td><td>200 / 201</td><td class="ok">PASS</td></tr>
+      <tr><td>00 - Setup</td><td>Logs in primary customer and captures accessToken</td><td>200 + token</td><td class="ok">PASS</td></tr>
+      <tr><td>00 - Setup</td><td>Registers unique second customer and captures secondAccessToken</td><td>200 / 201 + token</td><td class="ok">PASS</td></tr>
+      <tr><td>01 - Orders</td><td>Returns 401 when listing orders without authentication</td><td>401</td><td class="ok">PASS</td></tr>
+      <tr><td>01 - Orders</td><td>Returns 200 and strict DTOs for authenticated order list</td><td>200 + additionalProperties: false</td><td class="ok">PASS</td></tr>
+      <tr><td>01 - Orders</td><td>Returns 201 when creating a valid order</td><td>201</td><td class="ok">PASS</td></tr>
+      <tr><td>01 - Orders</td><td>Returns 400 when order payload is invalid</td><td>400</td><td class="ok">PASS</td></tr>
+      <tr><td>01 - Orders</td><td>Returns 404 when requesting a nonexistent order</td><td>404</td><td class="ok">PASS</td></tr>
+      <tr><td>01 - Orders</td><td>Returns 403 when second customer reads first customer's order</td><td>403</td><td class="ok">PASS</td></tr>
+      <tr><td>01 - Orders</td><td>Returns 200 when order owner updates status</td><td>200 / 204</td><td class="ok">PASS</td></tr>
+      <tr><td>01 - Orders</td><td>Returns 400 or 409 on invalid status transition</td><td>400 / 409 / 422</td><td class="ok">PASS</td></tr>
+      <tr><td>02 - Menus &amp; Complaints</td><td>Returns 200 and strict DTOs for menu list</td><td>200 + additionalProperties: false</td><td class="ok">PASS</td></tr>
+      <tr><td>02 - Menus &amp; Complaints</td><td>Returns 403 when unauthorized user updates menu photo</td><td>401 / 403</td><td class="ok">PASS</td></tr>
+      <tr><td>02 - Menus &amp; Complaints</td><td>Returns 201 when valid complaint is submitted</td><td>201</td><td class="ok">PASS</td></tr>
+      <tr><td>02 - Menus &amp; Complaints</td><td>Returns 400 when complaint text is blank</td><td>400</td><td class="ok">PASS</td></tr>
+    </tbody>
+  </table>
+</body>
+</html>

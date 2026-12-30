@@ -1,0 +1,53 @@
+@AddisEats.Api_HostAddress = https://localhost:7001
+
+### Restaurant collection
+GET {{AddisEats.Api_HostAddress}}/api/v1/restaurants
+Accept: application/json
+
+### Multi-area and max-fee filtering
+GET {{AddisEats.Api_HostAddress}}/api/v1/restaurants?areas=Bole&areas=Piassa&maxFeeEtb=45&page=1&limit=10
+Accept: application/json
+
+### Restaurant detail
+GET {{AddisEats.Api_HostAddress}}/api/v1/restaurants/1
+Accept: application/json
+
+### Restaurant menu: collection envelope
+GET {{AddisEats.Api_HostAddress}}/api/v1/restaurants/1/menu?page=1&limit=20
+Accept: application/json
+
+### Invalid ID route constraint: expected 404
+GET {{AddisEats.Api_HostAddress}}/api/v1/restaurants/abc
+Accept: application/json
+
+### Existing order
+GET {{AddisEats.Api_HostAddress}}/api/v1/orders/1
+Accept: application/json
+
+### Create order: expect 201 and Location header
+POST {{AddisEats.Api_HostAddress}}/api/v1/orders
+Content-Type: application/json
+
+{
+  "customerName": "Sara",
+  "restaurantId": 1,
+  "deliveryArea": "Bole",
+  "totalEtb": 750.00,
+  "deliveryInstructions": null
+}
+
+### Retrieve the created order (replace 2 with the ID in Location if needed)
+GET {{AddisEats.Api_HostAddress}}/api/v1/orders/2
+Accept: application/json
+
+### Update order status
+PATCH {{AddisEats.Api_HostAddress}}/api/v1/orders/2/status
+Content-Type: application/json
+
+{
+  "status": "Preparing"
+}
+
+### Invalid order ID constraint: expected 404
+GET {{AddisEats.Api_HostAddress}}/api/v1/orders/not-an-id
+Accept: application/json

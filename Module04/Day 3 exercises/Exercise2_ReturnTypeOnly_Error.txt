@@ -1,0 +1,22 @@
+INTENTIONAL COMPILER-ERROR EXAMPLE — DO NOT ADD THIS METHOD TO THE BUILD
+
+Suppose Exercise2 already contains:
+
+public static void Describe(int value)
+{
+    Console.WriteLine(value);
+}
+
+This additional method is not a valid overload:
+
+public static string Describe(int value)
+{
+    return value.ToString();
+}
+
+Expected compiler error: CS0111 — the type already defines a member called
+'Describe' with the same parameter types.
+
+Reason: C# overload resolution uses the method name and parameter list. A
+return type alone cannot distinguish two overloads. Change the parameter list
+(or use a different method name) to make a distinct method.

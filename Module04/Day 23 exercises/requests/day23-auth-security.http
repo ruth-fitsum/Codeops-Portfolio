@@ -1,0 +1,40 @@
+@baseUrl = http://localhost:5000
+
+### 1. Login seeded patient (valid password -> 200)
+POST {{baseUrl}}/api/v1/auth/login
+Content-Type: application/json
+
+{
+  "email": "selam.bekele@clinic.et",
+  "password": "ClinicPass!1"
+}
+
+### 2. Login seeded patient (wrong password -> 401)
+POST {{baseUrl}}/api/v1/auth/login
+Content-Type: application/json
+
+{
+  "email": "selam.bekele@clinic.et",
+  "password": "WrongPassword!999"
+}
+
+### 3. Register new patient (no Role accepted -> always Patient)
+POST {{baseUrl}}/api/v1/auth/register
+Content-Type: application/json
+
+{
+  "email": "abebe.kebede@clinic.et",
+  "password": "NewPatientPass!1",
+  "displayName": "Abebe Kebede"
+}
+
+### 4. Unauthenticated protected read -> 401
+GET {{baseUrl}}/api/v1/appointments/1
+
+### 5. Second patient reads first patient's appointment -> 403
+GET {{baseUrl}}/api/v1/appointments/1
+Authorization: Bearer token-for-2-Patient
+
+### 6. Second patient cancels first patient's appointment -> 403
+POST {{baseUrl}}/api/v1/appointments/1/cancel
+Authorization: Bearer token-for-2-Patient

@@ -1,0 +1,21 @@
+@AddisEats.Api_HostAddress = https://localhost:7001
+
+### 1. List restaurants, first page
+GET {{AddisEats.Api_HostAddress}}/api/v1/restaurants?page=1&limit=5
+Accept: application/json
+
+### 2. Search restaurants by area
+GET {{AddisEats.Api_HostAddress}}/api/v1/restaurants?area=Bole&page=1&limit=5
+Accept: application/json
+
+### 3. Get one restaurant by ID
+GET {{AddisEats.Api_HostAddress}}/api/v1/restaurants/1
+Accept: application/json
+
+### 4. Get the menu for one restaurant
+GET {{AddisEats.Api_HostAddress}}/api/v1/restaurants/1/menu
+Accept: application/json
+
+### 5. Nonexistent restaurant: expected 404
+GET {{AddisEats.Api_HostAddress}}/api/v1/restaurants/999/menu
+Accept: application/json

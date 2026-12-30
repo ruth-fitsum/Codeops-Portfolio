@@ -1,0 +1,38 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Day 20 Hardened API",
+    "version": "1.0.0",
+    "description": "Generated 2026-12-14"
+  },
+  "paths": {
+    "/health/live": {
+      "get": {
+        "summary": "Liveness check (anonymous)"
+      }
+    },
+    "/health/ready": {
+      "get": {
+        "summary": "Readiness check for hard dependencies (anonymous)"
+      }
+    },
+    "/api/v1/orders": {
+      "get": {
+        "summary": "List orders (authorized)"
+      },
+      "post": {
+        "summary": "Place order and trigger 5-step pipeline (authorized)"
+      }
+    },
+    "/api/v1/orders/{id}": {
+      "get": {
+        "summary": "Get single order with resource authorization"
+      }
+    },
+    "/api/v1/orders/{id}/complaints": {
+      "post": {
+        "summary": "Submit order complaint returning 201 immediately"
+      }
+    }
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "info": {
+    "name": "Addis Eats API \u2014 Day 10",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://localhost:7001"
+    }
+  ],
+  "item": [
+    {
+      "name": "Restaurants",
+      "item": [
+        {
+          "name": "List restaurants",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/restaurants?area=Bole&page=1&limit=5"
+          }
+        },
+        {
+          "name": "Get restaurant 1",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/restaurants/1"
+          }
+        },
+        {
+          "name": "Get restaurant 1 menu",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/restaurants/1/menus"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Orders",
+      "item": [
+        {
+          "name": "Get seeded order 1",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/orders/1"
+          }
+        },
+        {
+          "name": "Create order",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerName\": \"Sara Bekele\",\n  \"customerMobile\": \"0912345678\",\n  \"restaurantId\": 1,\n  \"deliveryArea\": \"Bole\",\n  \"items\": [{ \"menuItemId\": 11, \"quantity\": 2 }],\n  \"deliveryInstructions\": \"Call on arrival\"\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/orders"
+          }
+        },
+        {
+          "name": "Update order 1 status",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{ \"status\": \"Confirmed\" }"
+            },
+            "url": "{{baseUrl}}/api/v1/orders/1"
+          }
+        }
+      ]
+    }
+  ]
+}

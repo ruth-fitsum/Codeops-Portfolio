@@ -1,0 +1,37 @@
+@AddisEats.Api_HostAddress = https://localhost:7001
+
+### 1. Restaurant list
+GET {{AddisEats.Api_HostAddress}}/api/v1/restaurants?page=1&limit=5
+Accept: application/json
+
+### 2. Multiple areas: Bole OR Piassa
+GET {{AddisEats.Api_HostAddress}}/api/v1/restaurants?areas=Bole&areas=Piassa&page=1&limit=20
+Accept: application/json
+
+### 3. Restaurant by ID
+GET {{AddisEats.Api_HostAddress}}/api/v1/restaurants/1
+Accept: application/json
+
+### 4. Restaurant menu
+GET {{AddisEats.Api_HostAddress}}/api/v1/restaurants/1/menu
+Accept: application/json
+
+### 5. Existing order
+GET {{AddisEats.Api_HostAddress}}/api/v1/orders/1
+Accept: application/json
+
+### 6. Create order; inspect 201 and Location header
+POST {{AddisEats.Api_HostAddress}}/api/v1/orders
+Content-Type: application/json
+
+{
+  "customerName": "Sara",
+  "restaurantId": 1,
+  "deliveryArea": "Bole",
+  "totalEtb": 750.00,
+  "deliveryInstructions": null
+}
+
+### 7. Invalid route ID: expected 404, not 400
+GET {{AddisEats.Api_HostAddress}}/api/v1/restaurants/abc
+Accept: application/json

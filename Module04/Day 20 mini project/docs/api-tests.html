@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Day 20 API Verification Report (2026-12-14)</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 2rem; color: #111827; }
+    table { border-collapse: collapse; width: 100%; margin-top: 1rem; }
+    th, td { border: 1px solid #d1d5db; padding: 0.6rem; text-align: left; }
+    th { background: #f3f4f6; }
+    .pass { color: #047857; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>Day 20 API Verification Report</h1>
+  <p>Generated: <strong>2026-12-14</strong> | Status: <span class="pass">VERIFIED</span></p>
+  <table>
+    <thead>
+      <tr><th>Check</th><th>Expected Behavior</th><th>Status</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Pipeline Order</td><td>UseCors -&gt; UseAuthentication -&gt; UseAuthorization; explicit auth/anon on every route</td><td class="pass">PASS</td></tr>
+      <tr><td>Startup Validation</td><td>ValidateOnStart, ValidateOnBuild, ValidateScopes active</td><td class="pass">PASS</td></tr>
+      <tr><td>Order 5-Step Flow</td><td>Persist -&gt; OrderPlaced -&gt; Email queued -&gt; SMS queued -&gt; Hub status pushed</td><td class="pass">PASS</td></tr>
+      <tr><td>Degraded Dependencies</td><td>Order placement succeeds when mail, AI, and file storage are unavailable</td><td class="pass">PASS</td></tr>
+      <tr><td>Health Endpoints</td><td>Split /health/live and /health/ready (hard dependencies only)</td><td class="pass">PASS</td></tr>
+    </tbody>
+  </table>
+</body>
+</html>

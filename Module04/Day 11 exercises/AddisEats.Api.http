@@ -1,0 +1,44 @@
+@AddisEats.Api_HostAddress = http://localhost:5080
+@AdminApiKey = replace-with-a-local-development-key
+
+### Existing API: restaurant collection (also exercises the audit filter)
+GET {{AddisEats.Api_HostAddress}}/api/v1/restaurants?area=Bole&page=1&limit=5
+Accept: application/json
+
+### Existing API: create an order
+POST {{AddisEats.Api_HostAddress}}/api/v1/orders
+Content-Type: application/json
+
+{ "customerName": "Example Customer", "customerMobile": "0911000000", "restaurantId": 1, "deliveryArea": "Bole", "items": [{ "menuItemId": 15, "quantity": 1 }] }
+
+### Correlation ID: caller supplied; response header should match
+GET {{AddisEats.Api_HostAddress}}/api/v1/restaurants
+X-Correlation-Id: mini-project-check-001
+
+### Correlation ID: server generated; inspect response header
+GET {{AddisEats.Api_HostAddress}}/api/v1/restaurants
+
+### 404 error body should include traceId; response header should carry same ID
+GET {{AddisEats.Api_HostAddress}}/api/v1/route-that-does-not-exist
+Accept: application/problem+json
+
+### Admin branch without API key: expect 401 and NO AdminController execution log
+GET {{AddisEats.Api_HostAddress}}/admin/dashboard
+
+### Admin branch with valid API key: expect 200 and AdminController execution log
+GET {{AddisEats.Api_HostAddress}}/admin/dashboard
+X-Api-Key: {{AdminApiKey}}
+
+### Deliberate exception (Development only): 500 body and response header should include correlation ID
+GET {{AddisEats.Api_HostAddress}}/api/v1/test-errors/throw
+Accept: application/problem+json
+X-Correlation-Id: mini-project-exception-001
+
+### Day 10: verify correlation scope reaches OrderService (look for the same ID on its log scope)
+GET {{AddisEats.Api_HostAddress}}/api/v1/orders/1
+X-Correlation-Id: day10-order-check-001
+
+### Day 10: invalid order ID should return a problem response
+GET {{AddisEats.Api_HostAddress}}/api/v1/orders/9999
+Accept: application/problem+json
+X-Correlation-Id: day10-order-not-found-001

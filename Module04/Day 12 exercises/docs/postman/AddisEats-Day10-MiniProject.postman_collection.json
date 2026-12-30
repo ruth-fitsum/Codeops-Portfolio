@@ -1,0 +1,137 @@
+{
+  "info": {
+    "name": "Addis Eats API \u2014 Day 10 Mini Project",
+    "description": "Requests for the Day 10 logging, privacy, and API documentation mini project. Import after starting the API locally.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5080"
+    },
+    {
+      "key": "adminApiKey",
+      "value": "replace-with-a-local-development-key"
+    }
+  ],
+  "item": [
+    {
+      "name": "List restaurants",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/restaurants?area=Bole&page=1&limit=5"
+      }
+    },
+    {
+      "name": "Get restaurant 1",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/restaurants/1"
+      }
+    },
+    {
+      "name": "Get menu for restaurant 1",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/restaurants/1/menus?page=1&limit=20"
+      }
+    },
+    {
+      "name": "Get order 1",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/orders/1"
+      }
+    },
+    {
+      "name": "Get missing order",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/orders/9999"
+      }
+    },
+    {
+      "name": "Create order",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/orders",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customerName\": \"Example Customer\",\n  \"customerMobile\": \"0911000000\",\n  \"restaurantId\": 1,\n  \"deliveryArea\": \"Bole\",\n  \"items\": [\n    {\n      \"menuItemId\": 11,\n      \"quantity\": 2\n    }\n  ],\n  \"deliveryInstructions\": \"Please leave the order at reception.\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Update order status",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/orders/1",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"Preparing\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Admin without API key",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/admin/dashboard"
+      }
+    },
+    {
+      "name": "Admin with API key",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-Api-Key",
+            "value": "{{adminApiKey}}"
+          }
+        ],
+        "url": "{{baseUrl}}/admin/dashboard"
+      }
+    },
+    {
+      "name": "Correlation ID check",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-Correlation-Id",
+            "value": "day10-mini-project-001"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/orders/1"
+      }
+    }
+  ]
+}

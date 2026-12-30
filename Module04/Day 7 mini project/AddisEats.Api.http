@@ -1,0 +1,92 @@
+@AddisEats.Api_HostAddress = https://localhost:7001
+
+### Restaurant collection (bounded default page)
+GET {{AddisEats.Api_HostAddress}}/api/v1/restaurants
+Accept: application/json
+
+### Multi-area filtering and pagination
+GET {{AddisEats.Api_HostAddress}}/api/v1/restaurants?areas=Bole&areas=Piassa&maxFeeEtb=45&page=1&limit=10
+Accept: application/json
+
+### Empty collection search: expect 200 with items: []
+GET {{AddisEats.Api_HostAddress}}/api/v1/restaurants?area=NoSuchArea&page=1&limit=5
+Accept: application/json
+
+### Limit above cap: expect 400 ProblemDetails
+GET {{AddisEats.Api_HostAddress}}/api/v1/restaurants?limit=51
+Accept: application/json
+
+### Unknown query parameter: expect 400 ProblemDetails
+GET {{AddisEats.Api_HostAddress}}/api/v1/restaurants?are=Bole
+Accept: application/json
+
+### Non-integer restaurant ID: expect 404 ProblemDetails
+GET {{AddisEats.Api_HostAddress}}/api/v1/restaurants/not-an-id
+Accept: application/json
+
+### Restaurant detail
+GET {{AddisEats.Api_HostAddress}}/api/v1/restaurants/1
+Accept: application/json
+
+### Restaurant menus (plural resource, bounded)
+GET {{AddisEats.Api_HostAddress}}/api/v1/restaurants/1/menus?page=1&limit=20
+Accept: application/json
+
+### Menus limit above cap: expect 400
+GET {{AddisEats.Api_HostAddress}}/api/v1/restaurants/1/menus?limit=100
+Accept: application/json
+
+### Existing order
+GET {{AddisEats.Api_HostAddress}}/api/v1/orders/1
+Accept: application/json
+
+### Create order: expect 201 and Location
+POST {{AddisEats.Api_HostAddress}}/api/v1/orders
+Content-Type: application/json
+
+{
+  "customerName": "Sara",
+  "restaurantId": 1,
+  "deliveryArea": "Bole",
+  "totalEtb": 750.00,
+  "deliveryInstructions": "Call on arrival"
+}
+
+### Create order with negative ETB total: expect 400 ProblemDetails
+POST {{AddisEats.Api_HostAddress}}/api/v1/orders
+Content-Type: application/json
+
+{
+  "customerName": "Sara",
+  "restaurantId": 1,
+  "deliveryArea": "Bole",
+  "totalEtb": -10
+}
+
+### Patch order: expect 204 and an empty response body
+PATCH {{AddisEats.Api_HostAddress}}/api/v1/orders/2
+Content-Type: application/json
+
+{
+  "status": "Preparing"
+}
+
+### Delivered order cancellation conflict: seeded order 1 is Confirmed, first set it Delivered
+PATCH {{AddisEats.Api_HostAddress}}/api/v1/orders/1
+Content-Type: application/json
+
+{
+  "status": "Delivered"
+}
+
+### Now cancellation must return 409 ProblemDetails
+PATCH {{AddisEats.Api_HostAddress}}/api/v1/orders/1
+Content-Type: application/json
+
+{
+  "status": "Cancelled"
+}
+
+### Non-integer order ID: expect 404 ProblemDetails
+GET {{AddisEats.Api_HostAddress}}/api/v1/orders/not-an-id
+Accept: application/json

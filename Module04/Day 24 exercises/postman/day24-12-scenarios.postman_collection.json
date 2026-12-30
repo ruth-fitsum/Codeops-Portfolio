@@ -1,0 +1,92 @@
+{
+  "info": {
+    "name": "Day 24 Clinic Scheduling 12-Scenario Suite",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "01. Unauthenticated booking rejected (401)",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/v1/appointments"
+      }
+    },
+    {
+      "name": "02. Non-patient role booking rejected (403)",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/v1/appointments"
+      }
+    },
+    {
+      "name": "03. Patient books open slot (201)",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/v1/appointments"
+      }
+    },
+    {
+      "name": "04. Duplicate slot booking rejected (409)",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/v1/appointments"
+      }
+    },
+    {
+      "name": "05. Transition Booked -> CheckedIn (200)",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/api/v1/appointments/1/status"
+      }
+    },
+    {
+      "name": "06. Transition CheckedIn -> Triaged (200)",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/api/v1/appointments/1/status"
+      }
+    },
+    {
+      "name": "07. Transition Triaged -> Completed (200)",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/api/v1/appointments/1/status"
+      }
+    },
+    {
+      "name": "08. Illegal status jump rejected (409)",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/api/v1/appointments/1/status"
+      }
+    },
+    {
+      "name": "09. Missing appointment returns 404",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/api/v1/appointments/99999/status"
+      }
+    },
+    {
+      "name": "10. Create note on completed appointment (201)",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/v1/appointments/1/note"
+      }
+    },
+    {
+      "name": "11. Duplicate note on same appointment rejected (409)",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/v1/appointments/1/note"
+      }
+    },
+    {
+      "name": "12. Non-doctor note creation rejected (403)",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/v1/appointments/1/note"
+      }
+    }
+  ]
+}

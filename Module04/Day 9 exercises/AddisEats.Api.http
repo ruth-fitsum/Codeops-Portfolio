@@ -1,0 +1,123 @@
+@AddisEats.Api_HostAddress = https://localhost:7001
+
+### 200 — restaurant collection
+GET {{AddisEats.Api_HostAddress}}/api/v1/restaurants?area=Bole&page=1&limit=5
+Accept: application/json
+
+### 200 — restaurant menus
+GET {{AddisEats.Api_HostAddress}}/api/v1/restaurants/1/menus?page=1&limit=20
+Accept: application/json
+
+### 200 — order detail
+GET {{AddisEats.Api_HostAddress}}/api/v1/orders/1
+Accept: application/json
+
+### 201 — create order; server total is ETB 95 (Injera 50 + delivery 45)
+POST {{AddisEats.Api_HostAddress}}/api/v1/orders
+Content-Type: application/json
+
+{ "customerName": "Sara", "customerMobile": "0912345678", "restaurantId": 1, "deliveryArea": "Bole", "items": [{ "menuItemId": 15, "quantity": 1 }] }
+
+### 400 VALIDATION_ERROR — all invalid fields returned together
+POST {{AddisEats.Api_HostAddress}}/api/v1/orders
+Content-Type: application/json
+
+{ "customerName": "", "customerMobile": "0812345678", "restaurantId": 0, "deliveryArea": "", "items": [] }
+
+### 400 VALIDATION_ERROR — client cannot inject a monetary total
+POST {{AddisEats.Api_HostAddress}}/api/v1/orders
+Content-Type: application/json
+
+{ "customerName": "Sara", "customerMobile": "0912345678", "restaurantId": 1, "deliveryArea": "Bole", "items": [{ "menuItemId": 15, "quantity": 1 }], "totalEtb": 1 }
+
+### 400 UNKNOWN_QUERY_PARAMETER
+GET {{AddisEats.Api_HostAddress}}/api/v1/restaurants?are=Bole
+Accept: application/json
+
+### 404 RESTAURANT_NOT_FOUND — real business lookup failure
+POST {{AddisEats.Api_HostAddress}}/api/v1/orders
+Content-Type: application/json
+
+{ "customerName": "Sara", "customerMobile": "0912345678", "restaurantId": 9999, "deliveryArea": "Bole", "items": [{ "menuItemId": 15, "quantity": 1 }] }
+
+### 404 ORDER_NOT_FOUND
+GET {{AddisEats.Api_HostAddress}}/api/v1/orders/9999
+Accept: application/json
+
+### 404 ROUTE_NOT_FOUND
+GET {{AddisEats.Api_HostAddress}}/api/v1/not-a-real-resource
+Accept: application/json
+
+### 405 METHOD_NOT_ALLOWED
+DELETE {{AddisEats.Api_HostAddress}}/api/v1/orders/1
+
+### 415 UNSUPPORTED_MEDIA_TYPE
+POST {{AddisEats.Api_HostAddress}}/api/v1/orders
+Content-Type: text/plain
+
+not-json
+
+### 400 INVALID_QUANTITY — quantity 51 passes basic field binding but fails service business rule
+POST {{AddisEats.Api_HostAddress}}/api/v1/orders
+Content-Type: application/json
+
+{ "customerName": "Sara", "customerMobile": "0912345678", "restaurantId": 1, "deliveryArea": "Bole", "items": [{ "menuItemId": 15, "quantity": 51 }] }
+
+### 404 MENU_ITEM_NOT_FOUND
+POST {{AddisEats.Api_HostAddress}}/api/v1/orders
+Content-Type: application/json
+
+{ "customerName": "Sara", "customerMobile": "0912345678", "restaurantId": 1, "deliveryArea": "Bole", "items": [{ "menuItemId": 9999, "quantity": 1 }] }
+
+### 400 ORDER_ITEMS_REQUIRED — empty list is handled as a business result
+POST {{AddisEats.Api_HostAddress}}/api/v1/orders
+Content-Type: application/json
+
+{ "customerName": "Sara", "customerMobile": "0912345678", "restaurantId": 1, "deliveryArea": "Bole", "items": [] }
+
+### Mark seeded order 1 delivered
+PATCH {{AddisEats.Api_HostAddress}}/api/v1/orders/1
+Content-Type: application/json
+
+{ "status": "Delivered" }
+
+### 409 ORDER_ALREADY_DELIVERED
+PATCH {{AddisEats.Api_HostAddress}}/api/v1/orders/1
+Content-Type: application/json
+
+{ "status": "Cancelled" }
+
+### 500 INTERNAL_ERROR — Development only; response must include traceId and no exception details
+GET {{AddisEats.Api_HostAddress}}/api/v1/test-errors/throw
+Accept: application/problem+json
+
+### Cross-property validation — Other requires delivery instructions (400 VALIDATION_ERROR)
+POST {{AddisEats.Api_HostAddress}}/api/v1/orders
+Content-Type: application/json
+
+{ "customerName": "Sara", "customerMobile": "0912345678", "restaurantId": 1, "deliveryArea": "Other", "items": [{ "menuItemId": 15, "quantity": 1 }] }
+
+
+### Day 9: caller-supplied correlation ID
+GET {{AddisEats.Api_HostAddress}}/api/v1/restaurants
+X-Correlation-Id: day9-http-test-001
+
+### Day 9: generated correlation ID
+GET {{AddisEats.Api_HostAddress}}/api/v1/restaurants
+
+### Day 9: admin branch without key (expect 401)
+GET {{AddisEats.Api_HostAddress}}/admin
+
+### Day 9: admin branch with key (expect 200)
+GET {{AddisEats.Api_HostAddress}}/admin
+X-Api-Key: day9-admin-key-for-local-learning-only
+
+### Day 9: scoped service per request
+GET {{AddisEats.Api_HostAddress}}/api/v1/diagnostics/scope
+
+### Day 9: protected endpoint without token (expect 401)
+GET {{AddisEats.Api_HostAddress}}/api/v1/diagnostics/protected
+
+### Day 9: protected endpoint with token (expect 200)
+GET {{AddisEats.Api_HostAddress}}/api/v1/diagnostics/protected
+Authorization: Bearer day9-demo-token

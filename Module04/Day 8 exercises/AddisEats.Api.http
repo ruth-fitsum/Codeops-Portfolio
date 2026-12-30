@@ -1,0 +1,177 @@
+@AddisEats.Api_HostAddress = https://localhost:7001
+
+### Restaurant collection
+GET {{AddisEats.Api_HostAddress}}/api/v1/restaurants
+Accept: application/json
+
+### Restaurant detail and menu
+GET {{AddisEats.Api_HostAddress}}/api/v1/restaurants/1/menus?page=1&limit=20
+Accept: application/json
+
+### Seeded order
+GET {{AddisEats.Api_HostAddress}}/api/v1/orders/1
+Accept: application/json
+
+### Valid order: Injera (ETB 50) + restaurant delivery fee (ETB 45) = ETB 95
+### The server calculates the total; the request has no totalEtb property.
+POST {{AddisEats.Api_HostAddress}}/api/v1/orders
+Content-Type: application/json
+
+{
+  "customerName": "Sara",
+  "customerMobile": "0912345678",
+  "restaurantId": 1,
+  "deliveryArea": "Bole",
+  "items": [{ "menuItemId": 15, "quantity": 1 }],
+  "deliveryInstructions": "Call on arrival"
+}
+
+
+### Ethiopian mobile validation — valid local 09 form: expect 201
+POST {{AddisEats.Api_HostAddress}}/api/v1/orders
+Content-Type: application/json
+
+{ "customerName": "Sara", "customerMobile": "0912345678", "restaurantId": 1, "deliveryArea": "Bole", "items": [{ "menuItemId": 15, "quantity": 1 }] }
+
+### Ethiopian mobile validation — valid local 07 form: expect 201
+POST {{AddisEats.Api_HostAddress}}/api/v1/orders
+Content-Type: application/json
+
+{ "customerName": "Sara", "customerMobile": "0712345678", "restaurantId": 1, "deliveryArea": "Bole", "items": [{ "menuItemId": 15, "quantity": 1 }] }
+
+### Ethiopian mobile validation — valid +251 9 form: expect 201
+POST {{AddisEats.Api_HostAddress}}/api/v1/orders
+Content-Type: application/json
+
+{ "customerName": "Sara", "customerMobile": "+251912345678", "restaurantId": 1, "deliveryArea": "Bole", "items": [{ "menuItemId": 15, "quantity": 1 }] }
+
+### Ethiopian mobile validation — valid 00251 7 form: expect 201
+POST {{AddisEats.Api_HostAddress}}/api/v1/orders
+Content-Type: application/json
+
+{ "customerName": "Sara", "customerMobile": "00251712345678", "restaurantId": 1, "deliveryArea": "Bole", "items": [{ "menuItemId": 15, "quantity": 1 }] }
+
+### Ethiopian mobile validation — invalid too short: expect 400
+POST {{AddisEats.Api_HostAddress}}/api/v1/orders
+Content-Type: application/json
+
+{ "customerName": "Sara", "customerMobile": "091234567", "restaurantId": 1, "deliveryArea": "Bole", "items": [{ "menuItemId": 15, "quantity": 1 }] }
+
+### Ethiopian mobile validation — invalid prefix: expect 400
+POST {{AddisEats.Api_HostAddress}}/api/v1/orders
+Content-Type: application/json
+
+{ "customerName": "Sara", "customerMobile": "0812345678", "restaurantId": 1, "deliveryArea": "Bole", "items": [{ "menuItemId": 15, "quantity": 1 }] }
+
+### Ethiopian mobile validation — invalid international prefix: expect 400
+POST {{AddisEats.Api_HostAddress}}/api/v1/orders
+Content-Type: application/json
+
+{ "customerName": "Sara", "customerMobile": "+251812345678", "restaurantId": 1, "deliveryArea": "Bole", "items": [{ "menuItemId": 15, "quantity": 1 }] }
+
+### Ethiopian mobile validation — invalid international length: expect 400
+POST {{AddisEats.Api_HostAddress}}/api/v1/orders
+Content-Type: application/json
+
+{ "customerName": "Sara", "customerMobile": "0025191234567", "restaurantId": 1, "deliveryArea": "Bole", "items": [{ "menuItemId": 15, "quantity": 1 }] }
+
+### Invalid: 1 ETB cannot be submitted as totalEtb; unknown JSON members are rejected
+POST {{AddisEats.Api_HostAddress}}/api/v1/orders
+Content-Type: application/json
+
+{
+  "customerName": "Sara",
+  "restaurantId": 1,
+  "deliveryArea": "Bole",
+  "items": [{ "menuItemId": 15, "quantity": 1 }],
+  "totalEtb": 1
+}
+
+### Invalid quantity: expect 400 INVALID_QUANTITY
+POST {{AddisEats.Api_HostAddress}}/api/v1/orders
+Content-Type: application/json
+
+{
+  "customerName": "Sara",
+  "restaurantId": 1,
+  "deliveryArea": "Bole",
+  "items": [{ "menuItemId": 15, "quantity": 0 }]
+}
+
+### Missing menu item: expect 404 MENU_ITEM_NOT_FOUND
+POST {{AddisEats.Api_HostAddress}}/api/v1/orders
+Content-Type: application/json
+
+{
+  "customerName": "Sara",
+  "restaurantId": 1,
+  "deliveryArea": "Bole",
+  "items": [{ "menuItemId": 9999, "quantity": 1 }]
+}
+
+### Missing restaurant: expect 404 RESTAURANT_NOT_FOUND
+POST {{AddisEats.Api_HostAddress}}/api/v1/orders
+Content-Type: application/json
+
+{
+  "customerName": "Sara",
+  "restaurantId": 9999,
+  "deliveryArea": "Bole",
+  "items": [{ "menuItemId": 15, "quantity": 1 }]
+}
+
+### Invalid mobile: expect 400 VALIDATION_ERROR
+POST {{AddisEats.Api_HostAddress}}/api/v1/orders
+Content-Type: application/json
+
+{
+  "customerName": "Sara",
+  "customerMobile": "0812345678",
+  "restaurantId": 1,
+  "deliveryArea": "Bole",
+  "items": [{ "menuItemId": 15, "quantity": 1 }]
+}
+
+### Other delivery area without instructions: expect 400 VALIDATION_ERROR
+POST {{AddisEats.Api_HostAddress}}/api/v1/orders
+Content-Type: application/json
+
+{
+  "customerName": "Sara",
+  "restaurantId": 1,
+  "deliveryArea": "Other",
+  "items": [{ "menuItemId": 15, "quantity": 1 }]
+}
+
+### Unknown query parameter: expect 400 UNKNOWN_QUERY_PARAMETER
+GET {{AddisEats.Api_HostAddress}}/api/v1/restaurants?are=Bole
+Accept: application/json
+
+### Unknown order: expect 404 ORDER_NOT_FOUND
+GET {{AddisEats.Api_HostAddress}}/api/v1/orders/9999
+Accept: application/json
+
+### Unsupported HTTP method: expect 405 METHOD_NOT_ALLOWED
+DELETE {{AddisEats.Api_HostAddress}}/api/v1/orders/1
+
+### Unsupported content type: expect 415 UNSUPPORTED_MEDIA_TYPE
+POST {{AddisEats.Api_HostAddress}}/api/v1/orders
+Content-Type: text/plain
+
+not-json
+
+### Mark seeded order delivered
+PATCH {{AddisEats.Api_HostAddress}}/api/v1/orders/1
+Content-Type: application/json
+
+{ "status": "Delivered" }
+
+### Delivered order cancellation: expect 409 ORDER_ALREADY_DELIVERED
+PATCH {{AddisEats.Api_HostAddress}}/api/v1/orders/1
+Content-Type: application/json
+
+{ "status": "Cancelled" }
+
+### Unexpected exception: Development only; expect 500 INTERNAL_ERROR with traceId and no stack trace
+GET {{AddisEats.Api_HostAddress}}/api/v1/test-errors/throw
+Accept: application/json
